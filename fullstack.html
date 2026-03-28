@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeDrops - Blood Bank Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #cc333e;
+            --primary-light: #ff6b76;
+            --secondary: #1d3557;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #6c757d;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--card-bg);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 8rem 5%;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-light {
+            background-color: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Layout & Sections */
+        section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* Cards & Forms */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+        }
+
+        /* Available Blood Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-card p {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        th {
+            background-color: var(--secondary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover td {
+            background-color: #f8f9fa;
+        }
+
+        .blood-badge {
+            background-color: #ffe3e5;
+            color: var(--primary-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .filter-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-controls select {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 4rem;
+        }
+
+        .social-icons {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-icons a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            opacity: 1;
+            color: var(--primary-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo">🩸 LifeDrops</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#donate">Donate Blood</a></li>
+            <li><a href="#request">Request Blood</a></li>
+            <li><a href="#donors">Donor List</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <h1>Save Lives, Donate Blood</h1>
+        <p>A single drop of blood can make a huge difference. Join our lifesavers community and help someone in need
+            today.</p>
+        <a href="#donate" class="btn btn-light">Donate Now</a>
+        <a href="#request" class="btn btn-outline">Request Blood</a>
+    </header>
+
+    <!-- Available Blood Groups Stats (Bonus) -->
+    <section>
+        <div class="section-header">
+            <h2>Available Blood Groups</h2>
+            <p>Current stock of registered donors by blood type</p>
+        </div>
+        <div class="stats-grid" id="statsGrid">
+            <!-- Dynamically populated via JS -->
+        </div>
+    </section>
+
+    <!-- Donation & Request Forms Grid -->
+    <section>
+        <div class="grid-2">
+            <!-- Donate Blood Form -->
+            <div id="donate" class="card">
+                <div class="section-header" style="margin-bottom: 1.5rem;">
+                    <h2>Donate Blood</h2>
+                    <p>Register as a donor</p>
+                </div>
+                <form id="donorForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="dName" class="form-control" required placeholder="John Doe">
+                    </div>
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="dAge" class="form-control" required min="18" max="65"
+                                placeholder="e.g. 25">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="dGender" class="form-control" required>
+                                <option value="">Select</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label>Blood Group</label>
+                            <select id="dBlood" class="form-control" required>
+                                <option value="">Select</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="dPhone" class="form-control" required pattern="[0-9]{10}"
+                                placeholder="10-digit number">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Location / City</label>
+                        <input type="text" id="dLocation" class="form-control" required placeholder="New York">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register Donor</button>
+                </form>
+            </div>
+
+            <!-- Request Blood Form -->
+            <div id="request" class="card">
+                <div class="section-header" style="margin-bottom: 1.5rem;">
+                    <h2>Request Blood</h2>
+                    <p>Looking for a specific blood type?</p>
+                </div>
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" id="rName" class="form-control" required placeholder="Jane Doe">
+                    </div>
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label>Blood Group Needed</label>
+                            <select id="rBlood" class="form-control" required>
+                                <option value="">Select</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Units Required</label>
+                            <input type="number" id="rUnits" class="form-control" required min="1" placeholder="e.g. 2">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Hospital / Clinic Name</label>
+                        <input type="text" id="rHospital" class="form-control" required placeholder="City Hospital">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="rPhone" class="form-control" required pattern="[0-9]{10}"
+                            placeholder="10-digit number">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donors List -->
+    <section id="donors">
+        <div class="section-header">
+            <h2>Donor Directory</h2>
+            <p>Find available donors by blood group</p>
+        </div>
+
+        <div class="filter-controls">
+            <strong>Filter by Blood Group:</strong>
+            <select id="filterSelect">
+                <option value="All">All Groups</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Blood Group</th>
+                        <th>Location</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody id="donorsTableBody">
+                    <!-- Populated via JS -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Blood Requests List -->
+    <section id="active-requests">
+        <div class="section-header">
+            <h2>Active Blood Requests</h2>
+            <p>Urgent requests from patients and hospitals</p>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Blood Group</th>
+                        <th>Units</th>
+                        <th>Hospital</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody id="requestsTableBody">
+                    <!-- Populated via JS -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <h2>Contact Us</h2>
+                <p>Have questions? Reach out to our support team.</p>
+            </div>
+            <form id="contactForm">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" class="form-control" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" class="form-control" required placeholder="john@example.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea class="form-control" rows="4" required placeholder="How can we help you?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto; padding: 0.8rem 3rem;">Send
+                    Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>🩸 LifeDrops</h2>
+        <p style="margin-top: 1rem; color: #a1aab2;">Empowering communities by connecting blood donors with those in
+            need.</p>
+        <div class="social-icons">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: #a1aab2;">&copy; 2026 LifeDrops Blood Bank. All rights
+            reserved.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Arrays (Mock Data included for demonstration)
+        const bloodGroupsList = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+
+        let donorsData = [
+            { name: "Michael Scott", age: 40, gender: "Male", bg: "O+", location: "Scranton", phone: "1234567890" },
+            { name: "Pam Beesly", age: 30, gender: "Female", bg: "A-", location: "Scranton", phone: "0987654321" },
+            { name: "Jim Halpert", age: 32, gender: "Male", bg: "B+", location: "Philadelphia", phone: "5556667777" },
+            { name: "Dwight Schrute", age: 38, gender: "Male", bg: "AB+", location: "Schrute Farms", phone: "1112223333" }
+        ];
+
+        let requestsData = [
+            { name: "Stanley Hudson", bg: "O+", units: 2, hospital: "Scranton General", phone: "9998887777" },
+            { name: "Angela Martin", bg: "A-", units: 1, hospital: "Mercy Hospital", phone: "4445556666" }
+        ];
+
+        // DOM Elements
+        const donorsTableBody = document.getElementById('donorsTableBody');
+        const requestsTableBody = document.getElementById('requestsTableBody');
+        const statsGrid = document.getElementById('statsGrid');
+        const filterSelect = document.getElementById('filterSelect');
+
+        // Render Functions
+        function renderStats() {
+            statsGrid.innerHTML = '';
+            // Count frequencies
+            const counts = {};
+            bloodGroupsList.forEach(bg => counts[bg] = 0);
+            donorsData.forEach(d => {
+                if (counts[d.bg] !== undefined) counts[d.bg]++;
+            });
+
+            // Generate HTML
+            bloodGroupsList.forEach(bg => {
+                statsGrid.innerHTML += `
+                    <div class="stat-card">
+                        <h3>${counts[bg]}</h3>
+                        <p>${bg}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function renderDonors() {
+            const filterValue = filterSelect.value;
+            const filteredDonors = filterValue === 'All'
+                ? donorsData
+                : donorsData.filter(d => d.bg === filterValue);
+
+            donorsTableBody.innerHTML = filteredDonors.map(d => `
+                <tr>
+                    <td><strong>${d.name}</strong></td>
+                    <td><span class="blood-badge">${d.bg}</span></td>
+                    <td>${d.location}</td>
+                    <td>${d.phone}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderRequests() {
+            requestsTableBody.innerHTML = requestsData.map(r => `
+                <tr>
+                    <td><strong>${r.name}</strong></td>
+                    <td><span class="blood-badge">${r.bg}</span></td>
+                    <td>${r.units} Units</td>
+                    <td>${r.hospital}</td>
+                    <td>${r.phone}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Form Submit Handlers
+        document.getElementById('donorForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const newDonor = {
+                name: document.getElementById('dName').value,
+                age: document.getElementById('dAge').value,
+                gender: document.getElementById('dGender').value,
+                bg: document.getElementById('dBlood').value,
+                location: document.getElementById('dLocation').value,
+                phone: document.getElementById('dPhone').value
+            };
+
+            donorsData.push(newDonor);
+            this.reset();
+
+            renderDonors();
+            renderStats(); // Update available units block
+            alert("Thank you! You have been successfully registered as a donor.");
+        });
+
+        document.getElementById('requestForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const newRequest = {
+                name: document.getElementById('rName').value,
+                bg: document.getElementById('rBlood').value,
+                units: document.getElementById('rUnits').value,
+                hospital: document.getElementById('rHospital').value,
+                phone: document.getElementById('rPhone').value
+            };
+
+            requestsData.push(newRequest);
+            this.reset();
+
+            renderRequests();
+            alert("Blood request submitted successfully. We will display your request in the portal.");
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            this.reset();
+            alert("Your message has been sent to our team!");
+        });
+
+        // Filter Event Listener
+        filterSelect.addEventListener('change', renderDonors);
+
+        // Initial Render
+        renderStats();
+        renderDonors();
+        renderRequests();
+    </script>
+</body>
+
+</html>

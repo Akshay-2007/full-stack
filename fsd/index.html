@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeDrops - Blood Bank Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo">🩸 LifeDrops</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#donate">Donate Blood</a></li>
+            <li><a href="#request">Request Blood</a></li>
+            <li><a href="#donors">Donor List</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <h1>Save Lives, Donate Blood</h1>
+        <p>A single drop of blood can make a huge difference. Join our lifesavers community and help someone in need
+            today.</p>
+        <a href="#donate" class="btn btn-light">Donate Now</a>
+        <a href="#request" class="btn btn-outline">Request Blood</a>
+    </header>
+
+
+    <!-- Donation & Request Forms Grid -->
+    <section>
+        <div class="grid-2">
+            <!-- Donate Blood Form -->
+            <div id="donate" class="card">
+                <div class="section-header" style="margin-bottom: 1.5rem;">
+                    <h2>Donate Blood</h2>
+                    <p>Register as a donor</p>
+                </div>
+                <form id="donorForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="dName" class="form-control" required placeholder="John Doe">
+                    </div>
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="dAge" class="form-control" required min="18" max="65"
+                                placeholder="e.g. 25">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="dGender" class="form-control" required>
+                                <option value="">Select</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label>Blood Group</label>
+                            <select id="dBlood" class="form-control" required>
+                                <option value="">Select</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="dPhone" class="form-control" required pattern="[0-9]{10}"
+                                placeholder="10-digit number">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Location / City</label>
+                        <input type="text" id="dLocation" class="form-control" required placeholder="New York">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register Donor</button>
+                </form>
+            </div>
+
+            <!-- Request Blood Form -->
+            <div id="request" class="card">
+                <div class="section-header" style="margin-bottom: 1.5rem;">
+                    <h2>Request Blood</h2>
+                    <p>Looking for a specific blood type?</p>
+                </div>
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" id="rName" class="form-control" required placeholder="Jane Doe">
+                    </div>
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label>Blood Group Needed</label>
+                            <select id="rBlood" class="form-control" required>
+                                <option value="">Select</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Units Required</label>
+                            <input type="number" id="rUnits" class="form-control" required min="1" placeholder="e.g. 2">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Hospital / Clinic Name</label>
+                        <input type="text" id="rHospital" class="form-control" required placeholder="City Hospital">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="rPhone" class="form-control" required pattern="[0-9]{10}"
+                            placeholder="10-digit number">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donors List -->
+    <section id="donors">
+        <div class="section-header">
+            <h2>Donor Directory</h2>
+            <p>Find available donors by blood group</p>
+        </div>
+
+        <div class="filter-controls">
+            <strong>Filter by Blood Group:</strong>
+            <select id="filterSelect">
+                <option value="All">All Groups</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Blood Group</th>
+                        <th>Location</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody id="donorsTableBody">
+                    <!-- Populated via JS -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Blood Requests List -->
+    <section id="active-requests">
+        <div class="section-header">
+            <h2>Active Blood Requests</h2>
+            <p>Urgent requests from patients and hospitals</p>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Blood Group</th>
+                        <th>Units</th>
+                        <th>Hospital</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody id="requestsTableBody">
+                    <!-- Populated via JS -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <h2>Contact Us</h2>
+                <p>Have questions? Reach out to our support team.</p>
+            </div>
+            <form id="contactForm">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" class="form-control" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" class="form-control" required placeholder="john@example.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea class="form-control" rows="4" required placeholder="How can we help you?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto; padding: 0.8rem 3rem;">Send
+                    Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>🩸 LifeDrops</h2>
+        <p style="margin-top: 1rem; color: #a1aab2;">Empowering communities by connecting blood donors with those in
+            need.</p>
+        <div class="social-icons">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: #a1aab2;">&copy; 2026 LifeDrops Blood Bank. All rights
+            reserved.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
